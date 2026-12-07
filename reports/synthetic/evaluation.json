@@ -1,0 +1,1432 @@
+{
+  "confidence_quantiles": {
+    "0.0": 0.4258202969702885,
+    "0.25": 0.5293047744456059,
+    "0.5": 0.5579422480450933,
+    "0.75": 0.5955775132575009,
+    "1.0": 0.886514612354586
+  },
+  "data_origin": "synthetic",
+  "groups": {
+    "SYNTH_A": {
+      "catboost": {
+        "classes": {
+          "-1": {
+            "f1": 0.004230565838180857,
+            "precision": 0.2857142857142857,
+            "recall": 0.002131060202450719,
+            "support": 1877
+          },
+          "0": {
+            "f1": 0.7125103562551781,
+            "precision": 0.5549689076616215,
+            "recall": 0.9949516196886832,
+            "support": 4754
+          },
+          "1": {
+            "f1": 0.008138351983723296,
+            "precision": 0.26666666666666666,
+            "recall": 0.004132231404958678,
+            "support": 1936
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.24162642469236073,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            4,
+            1867,
+            6,
+            0
+          ],
+          [
+            8,
+            4730,
+            16,
+            0
+          ],
+          [
+            2,
+            1926,
+            8,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "logistic": {
+        "classes": {
+          "-1": {
+            "f1": 0.09078014184397164,
+            "precision": 0.40336134453781514,
+            "recall": 0.05114544485881726,
+            "support": 1877
+          },
+          "0": {
+            "f1": 0.6969011006166576,
+            "precision": 0.5540523768151917,
+            "recall": 0.9389987379049222,
+            "support": 4754
+          },
+          "1": {
+            "f1": 0.08514492753623189,
+            "precision": 0.34558823529411764,
+            "recall": 0.04855371900826446,
+            "support": 1936
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2909420566656204,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            96,
+            1763,
+            18,
+            0
+          ],
+          [
+            130,
+            4464,
+            160,
+            0
+          ],
+          [
+            12,
+            1830,
+            94,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "majority": {
+        "classes": {
+          "-1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1877
+          },
+          "0": {
+            "f1": 0.7137602282110953,
+            "precision": 0.5549200420217112,
+            "recall": 1.0,
+            "support": 4754
+          },
+          "1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1936
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2379200760703651,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            0,
+            1877,
+            0,
+            0
+          ],
+          [
+            0,
+            4754,
+            0,
+            0
+          ],
+          [
+            0,
+            1936,
+            0,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "rule": {
+        "classes": {
+          "-1": {
+            "f1": 0.40009144947416553,
+            "precision": 0.35042050460552665,
+            "recall": 0.46616941928609484,
+            "support": 1877
+          },
+          "0": {
+            "f1": 0.4705596107055961,
+            "precision": 0.5579919215233698,
+            "recall": 0.40681531342027766,
+            "support": 4754
+          },
+          "1": {
+            "f1": 0.405726872246696,
+            "precision": 0.35368663594470046,
+            "recall": 0.4757231404958678,
+            "support": 1936
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.4254593108088192,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            875,
+            763,
+            239,
+            0
+          ],
+          [
+            1376,
+            1934,
+            1444,
+            0
+          ],
+          [
+            246,
+            769,
+            921,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "stabilized": {
+        "classes": {
+          "-1": {
+            "f1": 0.004230565838180857,
+            "precision": 0.2857142857142857,
+            "recall": 0.002131060202450719,
+            "support": 1877
+          },
+          "0": {
+            "f1": 0.7125103562551781,
+            "precision": 0.5549689076616215,
+            "recall": 0.9949516196886832,
+            "support": 4754
+          },
+          "1": {
+            "f1": 0.008138351983723296,
+            "precision": 0.26666666666666666,
+            "recall": 0.004132231404958678,
+            "support": 1936
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.24162642469236073,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            4,
+            1867,
+            6,
+            0
+          ],
+          [
+            8,
+            4730,
+            16,
+            0
+          ],
+          [
+            2,
+            1926,
+            8,
+            0
+          ]
+        ],
+        "rows": 8567
+      }
+    },
+    "SYNTH_B": {
+      "catboost": {
+        "classes": {
+          "-1": {
+            "f1": 0.007268951194184839,
+            "precision": 0.5384615384615384,
+            "recall": 0.0036591740721380033,
+            "support": 1913
+          },
+          "0": {
+            "f1": 0.7082260263596425,
+            "precision": 0.5504533144942895,
+            "recall": 0.9927797833935018,
+            "support": 4709
+          },
+          "1": {
+            "f1": 0.03090727816550349,
+            "precision": 0.5081967213114754,
+            "recall": 0.015938303341902313,
+            "support": 1945
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2488007519064436,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            7,
+            1904,
+            2,
+            0
+          ],
+          [
+            6,
+            4675,
+            28,
+            0
+          ],
+          [
+            0,
+            1914,
+            31,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "logistic": {
+        "classes": {
+          "-1": {
+            "f1": 0.07981438515081206,
+            "precision": 0.35537190082644626,
+            "recall": 0.04495556717198118,
+            "support": 1913
+          },
+          "0": {
+            "f1": 0.6904444618640746,
+            "precision": 0.5472166998011928,
+            "recall": 0.9352304098534721,
+            "support": 4709
+          },
+          "1": {
+            "f1": 0.09720972097209721,
+            "precision": 0.3898916967509025,
+            "recall": 0.055526992287917736,
+            "support": 1945
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2891561893289946,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            86,
+            1815,
+            12,
+            0
+          ],
+          [
+            148,
+            4404,
+            157,
+            0
+          ],
+          [
+            8,
+            1829,
+            108,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "majority": {
+        "classes": {
+          "-1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1913
+          },
+          "0": {
+            "f1": 0.7094004218137994,
+            "precision": 0.5496673281195285,
+            "recall": 1.0,
+            "support": 4709
+          },
+          "1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1945
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.23646680727126645,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            0,
+            1913,
+            0,
+            0
+          ],
+          [
+            0,
+            4709,
+            0,
+            0
+          ],
+          [
+            0,
+            1945,
+            0,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "rule": {
+        "classes": {
+          "-1": {
+            "f1": 0.39829558196905135,
+            "precision": 0.3487824037706206,
+            "recall": 0.46419236800836383,
+            "support": 1913
+          },
+          "0": {
+            "f1": 0.4831060326821477,
+            "precision": 0.5731778425655977,
+            "recall": 0.41749840730516036,
+            "support": 4709
+          },
+          "1": {
+            "f1": 0.43871252204585537,
+            "precision": 0.3840216132767271,
+            "recall": 0.5115681233933161,
+            "support": 1945
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.44003804556568477,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            888,
+            778,
+            247,
+            0
+          ],
+          [
+            1394,
+            1966,
+            1349,
+            0
+          ],
+          [
+            264,
+            686,
+            995,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "stabilized": {
+        "classes": {
+          "-1": {
+            "f1": 0.007268951194184839,
+            "precision": 0.5384615384615384,
+            "recall": 0.0036591740721380033,
+            "support": 1913
+          },
+          "0": {
+            "f1": 0.7082260263596425,
+            "precision": 0.5504533144942895,
+            "recall": 0.9927797833935018,
+            "support": 4709
+          },
+          "1": {
+            "f1": 0.03090727816550349,
+            "precision": 0.5081967213114754,
+            "recall": 0.015938303341902313,
+            "support": 1945
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2488007519064436,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            7,
+            1904,
+            2,
+            0
+          ],
+          [
+            6,
+            4675,
+            28,
+            0
+          ],
+          [
+            0,
+            1914,
+            31,
+            0
+          ]
+        ],
+        "rows": 8567
+      }
+    },
+    "SYNTH_C": {
+      "catboost": {
+        "classes": {
+          "-1": {
+            "f1": 0.018318965517241378,
+            "precision": 0.4358974358974359,
+            "recall": 0.009356081452944413,
+            "support": 1817
+          },
+          "0": {
+            "f1": 0.7375267942937394,
+            "precision": 0.5872175141242938,
+            "recall": 0.9912576991853765,
+            "support": 5033
+          },
+          "1": {
+            "f1": 0.005717552887364208,
+            "precision": 0.15625,
+            "recall": 0.0029120559114735,
+            "support": 1717
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.253854437566115,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            17,
+            1798,
+            2,
+            0
+          ],
+          [
+            19,
+            4989,
+            25,
+            0
+          ],
+          [
+            3,
+            1709,
+            5,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "logistic": {
+        "classes": {
+          "-1": {
+            "f1": 0.20578231292517007,
+            "precision": 0.4523364485981308,
+            "recall": 0.13318657127132635,
+            "support": 1817
+          },
+          "0": {
+            "f1": 0.7212121212121212,
+            "precision": 0.5921908893709328,
+            "recall": 0.9221140472878998,
+            "support": 5033
+          },
+          "1": {
+            "f1": 0.06903765690376569,
+            "precision": 0.3384615384615385,
+            "recall": 0.0384391380314502,
+            "support": 1717
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.3320106970136857,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            242,
+            1567,
+            8,
+            0
+          ],
+          [
+            271,
+            4641,
+            121,
+            0
+          ],
+          [
+            22,
+            1629,
+            66,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "majority": {
+        "classes": {
+          "-1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1817
+          },
+          "0": {
+            "f1": 0.7401470588235294,
+            "precision": 0.5874868682152445,
+            "recall": 1.0,
+            "support": 5033
+          },
+          "1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1717
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2467156862745098,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            0,
+            1817,
+            0,
+            0
+          ],
+          [
+            0,
+            5033,
+            0,
+            0
+          ],
+          [
+            0,
+            1717,
+            0,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "rule": {
+        "classes": {
+          "-1": {
+            "f1": 0.45620789220404234,
+            "precision": 0.4053014108593416,
+            "recall": 0.5217391304347826,
+            "support": 1817
+          },
+          "0": {
+            "f1": 0.5779552007096918,
+            "precision": 0.653952321204517,
+            "recall": 0.5177826346115637,
+            "support": 5033
+          },
+          "1": {
+            "f1": 0.4161616161616162,
+            "precision": 0.3673651359786001,
+            "recall": 0.47990681421083287,
+            "support": 1717
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.48344156969178337,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            948,
+            673,
+            196,
+            0
+          ],
+          [
+            1204,
+            2606,
+            1223,
+            0
+          ],
+          [
+            187,
+            706,
+            824,
+            0
+          ]
+        ],
+        "rows": 8567
+      },
+      "stabilized": {
+        "classes": {
+          "-1": {
+            "f1": 0.018318965517241378,
+            "precision": 0.4358974358974359,
+            "recall": 0.009356081452944413,
+            "support": 1817
+          },
+          "0": {
+            "f1": 0.7375267942937394,
+            "precision": 0.5872175141242938,
+            "recall": 0.9912576991853765,
+            "support": 5033
+          },
+          "1": {
+            "f1": 0.005717552887364208,
+            "precision": 0.15625,
+            "recall": 0.0029120559114735,
+            "support": 1717
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.253854437566115,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            17,
+            1798,
+            2,
+            0
+          ],
+          [
+            19,
+            4989,
+            25,
+            0
+          ],
+          [
+            3,
+            1709,
+            5,
+            0
+          ]
+        ],
+        "rows": 8567
+      }
+    },
+    "early": {
+      "catboost": {
+        "classes": {
+          "-1": {
+            "f1": 0.006633499170812604,
+            "precision": 0.3125,
+            "recall": 0.003352329869259135,
+            "support": 2983
+          },
+          "0": {
+            "f1": 0.7013171225937184,
+            "precision": 0.5423489775131238,
+            "recall": 0.992116955711624,
+            "support": 6977
+          },
+          "1": {
+            "f1": 0.011529331976941335,
+            "precision": 0.2982456140350877,
+            "recall": 0.005878284923928077,
+            "support": 2892
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2398266512471574,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            10,
+            2968,
+            5,
+            0
+          ],
+          [
+            20,
+            6922,
+            35,
+            0
+          ],
+          [
+            2,
+            2873,
+            17,
+            0
+          ]
+        ],
+        "rows": 12852
+      },
+      "logistic": {
+        "classes": {
+          "-1": {
+            "f1": 0.15482093663911844,
+            "precision": 0.43431221020092736,
+            "recall": 0.0942004693261817,
+            "support": 2983
+          },
+          "0": {
+            "f1": 0.68331381109573,
+            "precision": 0.5435832274459974,
+            "recall": 0.9197362763365343,
+            "support": 6977
+          },
+          "1": {
+            "f1": 0.09781287970838397,
+            "precision": 0.4025,
+            "recall": 0.05567081604426003,
+            "support": 2892
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.31198254248107743,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            281,
+            2682,
+            20,
+            0
+          ],
+          [
+            341,
+            6417,
+            219,
+            0
+          ],
+          [
+            25,
+            2706,
+            161,
+            0
+          ]
+        ],
+        "rows": 12852
+      },
+      "majority": {
+        "classes": {
+          "-1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2983
+          },
+          "0": {
+            "f1": 0.703716778455797,
+            "precision": 0.5428727046374106,
+            "recall": 1.0,
+            "support": 6977
+          },
+          "1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2892
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2345722594852657,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            0,
+            2983,
+            0,
+            0
+          ],
+          [
+            0,
+            6977,
+            0,
+            0
+          ],
+          [
+            0,
+            2892,
+            0,
+            0
+          ]
+        ],
+        "rows": 12852
+      },
+      "rule": {
+        "classes": {
+          "-1": {
+            "f1": 0.41974236503111884,
+            "precision": 0.369332654100866,
+            "recall": 0.4860878310425746,
+            "support": 2983
+          },
+          "0": {
+            "f1": 0.4662739566912802,
+            "precision": 0.553585500394011,
+            "recall": 0.40275189909703313,
+            "support": 6977
+          },
+          "1": {
+            "f1": 0.4120439038860872,
+            "precision": 0.36077922077922076,
+            "recall": 0.4802904564315353,
+            "support": 2892
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.43268674186949546,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            1450,
+            1164,
+            369,
+            0
+          ],
+          [
+            2075,
+            2810,
+            2092,
+            0
+          ],
+          [
+            401,
+            1102,
+            1389,
+            0
+          ]
+        ],
+        "rows": 12852
+      },
+      "stabilized": {
+        "classes": {
+          "-1": {
+            "f1": 0.006633499170812604,
+            "precision": 0.3125,
+            "recall": 0.003352329869259135,
+            "support": 2983
+          },
+          "0": {
+            "f1": 0.7013171225937184,
+            "precision": 0.5423489775131238,
+            "recall": 0.992116955711624,
+            "support": 6977
+          },
+          "1": {
+            "f1": 0.011529331976941335,
+            "precision": 0.2982456140350877,
+            "recall": 0.005878284923928077,
+            "support": 2892
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2398266512471574,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            10,
+            2968,
+            5,
+            0
+          ],
+          [
+            20,
+            6922,
+            35,
+            0
+          ],
+          [
+            2,
+            2873,
+            17,
+            0
+          ]
+        ],
+        "rows": 12852
+      }
+    },
+    "late": {
+      "catboost": {
+        "classes": {
+          "-1": {
+            "f1": 0.013544018058690745,
+            "precision": 0.5294117647058824,
+            "recall": 0.006859756097560976,
+            "support": 2624
+          },
+          "0": {
+            "f1": 0.7373199131636077,
+            "precision": 0.5860851831516197,
+            "recall": 0.9937491687724431,
+            "support": 7519
+          },
+          "1": {
+            "f1": 0.01948051948051948,
+            "precision": 0.4090909090909091,
+            "recall": 0.009977827050997782,
+            "support": 2706
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.25678148356760594,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            18,
+            2601,
+            5,
+            0
+          ],
+          [
+            13,
+            7472,
+            34,
+            0
+          ],
+          [
+            3,
+            2676,
+            27,
+            0
+          ]
+        ],
+        "rows": 12849
+      },
+      "logistic": {
+        "classes": {
+          "-1": {
+            "f1": 0.09558823529411764,
+            "precision": 0.38858695652173914,
+            "recall": 0.054496951219512195,
+            "support": 2624
+          },
+          "0": {
+            "f1": 0.7216117216117216,
+            "precision": 0.5843289115926505,
+            "recall": 0.9432105333156005,
+            "support": 7519
+          },
+          "1": {
+            "f1": 0.07016393442622951,
+            "precision": 0.311046511627907,
+            "recall": 0.03954175905395418,
+            "support": 2706
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.2957879637773562,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            143,
+            2463,
+            18,
+            0
+          ],
+          [
+            208,
+            7092,
+            219,
+            0
+          ],
+          [
+            17,
+            2582,
+            107,
+            0
+          ]
+        ],
+        "rows": 12849
+      },
+      "majority": {
+        "classes": {
+          "-1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2624
+          },
+          "0": {
+            "f1": 0.7383150039277298,
+            "precision": 0.5851817262043739,
+            "recall": 1.0,
+            "support": 7519
+          },
+          "1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2706
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.24610500130924326,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            0,
+            2624,
+            0,
+            0
+          ],
+          [
+            0,
+            7519,
+            0,
+            0
+          ],
+          [
+            0,
+            2706,
+            0,
+            0
+          ]
+        ],
+        "rows": 12849
+      },
+      "rule": {
+        "classes": {
+          "-1": {
+            "f1": 0.41480263157894737,
+            "precision": 0.3648726851851852,
+            "recall": 0.4805640243902439,
+            "support": 2624
+          },
+          "0": {
+            "f1": 0.5547883518462924,
+            "precision": 0.6366925064599483,
+            "recall": 0.4915547280223434,
+            "support": 7519
+          },
+          "1": {
+            "f1": 0.42929774388306324,
+            "precision": 0.3765328874024526,
+            "recall": 0.4992609016999261,
+            "support": 2706
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.466296242436101,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            1261,
+            1050,
+            313,
+            0
+          ],
+          [
+            1899,
+            3696,
+            1924,
+            0
+          ],
+          [
+            296,
+            1059,
+            1351,
+            0
+          ]
+        ],
+        "rows": 12849
+      },
+      "stabilized": {
+        "classes": {
+          "-1": {
+            "f1": 0.013544018058690745,
+            "precision": 0.5294117647058824,
+            "recall": 0.006859756097560976,
+            "support": 2624
+          },
+          "0": {
+            "f1": 0.7373199131636077,
+            "precision": 0.5860851831516197,
+            "recall": 0.9937491687724431,
+            "support": 7519
+          },
+          "1": {
+            "f1": 0.01948051948051948,
+            "precision": 0.4090909090909091,
+            "recall": 0.009977827050997782,
+            "support": 2706
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.25678148356760594,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            18,
+            2601,
+            5,
+            0
+          ],
+          [
+            13,
+            7472,
+            34,
+            0
+          ],
+          [
+            3,
+            2676,
+            27,
+            0
+          ]
+        ],
+        "rows": 12849
+      }
+    },
+    "overall": {
+      "catboost": {
+        "classes": {
+          "-1": {
+            "f1": 0.009871320289088666,
+            "precision": 0.42424242424242425,
+            "recall": 0.004993757802746567,
+            "support": 5607
+          },
+          "0": {
+            "f1": 0.7195560887822435,
+            "precision": 0.5642050799623707,
+            "recall": 0.9929635761589404,
+            "support": 14496
+          },
+          "1": {
+            "f1": 0.01538192623667191,
+            "precision": 0.35772357723577236,
+            "recall": 0.007859949982136478,
+            "support": 5598
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.24826977843600137,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            28,
+            5569,
+            10,
+            0
+          ],
+          [
+            33,
+            14394,
+            69,
+            0
+          ],
+          [
+            5,
+            5549,
+            44,
+            0
+          ]
+        ],
+        "rows": 25701
+      },
+      "logistic": {
+        "classes": {
+          "-1": {
+            "f1": 0.1280579885231048,
+            "precision": 0.41773399014778323,
+            "recall": 0.07561976101301944,
+            "support": 5607
+          },
+          "0": {
+            "f1": 0.7028981736822936,
+            "precision": 0.5642385765600201,
+            "recall": 0.9319122516556292,
+            "support": 14496
+          },
+          "1": {
+            "f1": 0.08451592557552823,
+            "precision": 0.3602150537634409,
+            "recall": 0.047874240800285815,
+            "support": 5598
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.3051573625936422,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            424,
+            5145,
+            38,
+            0
+          ],
+          [
+            549,
+            13509,
+            438,
+            0
+          ],
+          [
+            42,
+            5288,
+            268,
+            0
+          ]
+        ],
+        "rows": 25701
+      },
+      "majority": {
+        "classes": {
+          "-1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 5607
+          },
+          "0": {
+            "f1": 0.7212478543174864,
+            "precision": 0.564024746118828,
+            "recall": 1.0,
+            "support": 14496
+          },
+          "1": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 5598
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.24041595143916214,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            0,
+            5607,
+            0,
+            0
+          ],
+          [
+            0,
+            14496,
+            0,
+            0
+          ],
+          [
+            0,
+            5598,
+            0,
+            0
+          ]
+        ],
+        "rows": 25701
+      },
+      "rule": {
+        "classes": {
+          "-1": {
+            "f1": 0.41743013318962197,
+            "precision": 0.36724464914657273,
+            "recall": 0.4835027644016408,
+            "support": 5607
+          },
+          "0": {
+            "f1": 0.5127477637230563,
+            "precision": 0.5979229850197593,
+            "recall": 0.44881346578366443,
+            "support": 14496
+          },
+          "1": {
+            "f1": 0.4203743479594968,
+            "precision": 0.36837859639688086,
+            "recall": 0.4894605216148625,
+            "support": 5598
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.4501840816240583,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            2711,
+            2214,
+            682,
+            0
+          ],
+          [
+            3974,
+            6506,
+            4016,
+            0
+          ],
+          [
+            697,
+            2161,
+            2740,
+            0
+          ]
+        ],
+        "rows": 25701
+      },
+      "stabilized": {
+        "classes": {
+          "-1": {
+            "f1": 0.009871320289088666,
+            "precision": 0.42424242424242425,
+            "recall": 0.004993757802746567,
+            "support": 5607
+          },
+          "0": {
+            "f1": 0.7195560887822435,
+            "precision": 0.5642050799623707,
+            "recall": 0.9929635761589404,
+            "support": 14496
+          },
+          "1": {
+            "f1": 0.01538192623667191,
+            "precision": 0.35772357723577236,
+            "recall": 0.007859949982136478,
+            "support": 5598
+          }
+        },
+        "coverage": 1.0,
+        "macro_f1": 0.24826977843600137,
+        "matrix_rows_true_cols_pred_sell_neutral_buy_abstain": [
+          [
+            28,
+            5569,
+            10,
+            0
+          ],
+          [
+            33,
+            14394,
+            69,
+            0
+          ],
+          [
+            5,
+            5549,
+            44,
+            0
+          ]
+        ],
+        "rows": 25701
+      }
+    }
+  },
+  "mark": "SYNTHETIC ONLY",
+  "model_version": "07d208cd861e44ca00a7",
+  "reference_runs": {
+    "false_switches": 0,
+    "matched": 5623,
+    "median_run_minutes": 3.0,
+    "median_signed_lag_minutes": 0.0,
+    "missed_reference_switches": 0,
+    "predicted_switches": 5623,
+    "reference_switches": 5623
+  },
+  "transitions": {
+    "catboost": {
+      "false_switches": 81,
+      "matched": 135,
+      "median_run_minutes": 2.0,
+      "median_signed_lag_minutes": 0.0,
+      "missed_reference_switches": 5488,
+      "predicted_switches": 216,
+      "reference_switches": 5623
+    },
+    "logistic": {
+      "false_switches": 225,
+      "matched": 445,
+      "median_run_minutes": 4.0,
+      "median_signed_lag_minutes": -1.0,
+      "missed_reference_switches": 5178,
+      "predicted_switches": 670,
+      "reference_switches": 5623
+    },
+    "majority": {
+      "false_switches": 0,
+      "matched": 0,
+      "median_run_minutes": 8567.0,
+      "median_signed_lag_minutes": null,
+      "missed_reference_switches": 5623,
+      "predicted_switches": 0,
+      "reference_switches": 5623
+    },
+    "rule": {
+      "false_switches": 1659,
+      "matched": 2720,
+      "median_run_minutes": 3.0,
+      "median_signed_lag_minutes": -1.0,
+      "missed_reference_switches": 2903,
+      "predicted_switches": 4379,
+      "reference_switches": 5623
+    },
+    "stabilized": {
+      "false_switches": 81,
+      "matched": 135,
+      "median_run_minutes": 2.0,
+      "median_signed_lag_minutes": 0.0,
+      "missed_reference_switches": 5488,
+      "predicted_switches": 216,
+      "reference_switches": 5623
+    }
+  }
+}

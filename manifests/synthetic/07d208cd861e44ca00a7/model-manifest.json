@@ -1,0 +1,138 @@
+{
+  "artifact": "direction.cbm",
+  "artifact_sha256": "aa26884190578b1159129bf7bf3fbc4a3ed9890257162aa021ce0c2a6ac88307",
+  "code_sha256": {
+    "src/data/audit.py": "490d57a7fe081d1e81d7695c3243136128e6f5ff1eb08308d4f8e78af37df18e",
+    "src/data/generate_synthetic.py": "6aac906be6a8ad261465d5a3b863890afde7306c90a2074639d004506a3caab2",
+    "src/evaluate.py": "8474a0aeec10ca00da8f0e84854528527e035e73aa4fa7d8e09d269cef2057c1",
+    "src/features/direction.py": "2f68c0f58e6e0baf73975470bc971b5c09fc27e44bab8a6d1723ec6cceec54eb",
+    "src/infer.py": "c49585f4ff4bfe72016e8bc937e1c594d5d546d8052f34cfacce40459eb6fbb1",
+    "src/labels/direction.py": "097123da10e52a78e9f62ccd19292b19a18340093593037e626e54db4f059b3d",
+    "src/service/app.py": "ffe1253cf72eea6b59c211a005bf7ca43af8490f44250fe23ceb07bc9e568cb5",
+    "src/train.py": "34d4844dda3d7a96be0bd05ad843cdfad211022cc9bba37fc8eaa58cad4ea882",
+    "src/transport/mock.py": "49132c394c6a2072f87b5284610809811f2e0f681baef86b2a2dcc4836164ccc"
+  },
+  "confidence_threshold": 0.4,
+  "config": {
+    "confidence_candidates": [
+      0.0,
+      0.4,
+      0.5,
+      0.6
+    ],
+    "confirmation_candidates": [
+      1,
+      2,
+      3
+    ],
+    "deadband": 0.001,
+    "horizon": 10,
+    "iterations": 160,
+    "persistence": 0.7,
+    "seed": 42,
+    "sensitivity_deadbands": [
+      0.00075,
+      0.00125
+    ],
+    "split_fractions": [
+      0.6,
+      0.8
+    ],
+    "transition_tolerance": 5
+  },
+  "confirmation": 1,
+  "coverage": {
+    "audit_rows": 129600,
+    "features": 129411,
+    "joined": 129381,
+    "label_exclusions": {
+      "": 129570,
+      "TAIL": 30
+    },
+    "labels": 129570
+  },
+  "data_origin": "synthetic",
+  "dataset_sha256": "2688485b796a8efed8802b2e6150a2cd63c15bb312cb0195be4b5a7225a11dfc",
+  "git_revision": "52d50103efd33558ab9358427f8bb46afe7af51c",
+  "label_sensitivity_pre_test": {
+    "0.00075": {
+      "-1": 27238,
+      "0": 51274,
+      "1": 25138
+    },
+    "0.001": {
+      "-1": 22729,
+      "0": 60060,
+      "1": 20861
+    },
+    "0.00125": {
+      "-1": 18548,
+      "0": 68125,
+      "1": 16977
+    }
+  },
+  "label_sha256": "7d2c8e3ac2380bdc18a33612043c45bce8e5fbfdfc2d9c9d59f05a15e33dd944",
+  "label_version": "direction-label-v1",
+  "majority": 0,
+  "mapping": {
+    "-1": "SELL_HOLD",
+    "0": "NEUTRAL",
+    "1": "BUY_HOLD"
+  },
+  "mark": "SYNTHETIC ONLY",
+  "model_version": "07d208cd861e44ca00a7",
+  "packages": {
+    "catboost": "1.2.8",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  },
+  "rule_deadband": 0.002,
+  "schema_sha256": "e1a569d3ade071e8d01725507e31827ebfca2f3616773361a7115e3c17eff0f8",
+  "schema_version": "direction-1m-v1",
+  "split_rule": {
+    "embargo": "max(horizon, lookback-1) to isolate input windows at split boundaries",
+    "embargo_ms": 3780000,
+    "excluded_eligible": 438,
+    "purge": "label availability strictly before next cutoff",
+    "test_cutoff_ms": 1706140800000,
+    "validation_cutoff_ms": 1705622400000
+  },
+  "split_summary": {
+    "test": {
+      "classes": {
+        "-1": 5607,
+        "0": 14496,
+        "1": 5598
+      },
+      "first_ms": 1706144580000,
+      "last_label_ms": 1706659140000,
+      "last_ms": 1706658540000,
+      "rows": 25701
+    },
+    "train": {
+      "classes": {
+        "-1": 17284,
+        "0": 45150,
+        "1": 15107
+      },
+      "first_ms": 1704070980000,
+      "last_label_ms": 1705622340000,
+      "last_ms": 1705621740000,
+      "rows": 77541
+    },
+    "validation": {
+      "classes": {
+        "-1": 5378,
+        "0": 14648,
+        "1": 5675
+      },
+      "first_ms": 1705626180000,
+      "last_label_ms": 1706140740000,
+      "last_ms": 1706140140000,
+      "rows": 25701
+    }
+  },
+  "timeframe": "1m",
+  "validation_macro_f1": 0.24861291851769987
+}

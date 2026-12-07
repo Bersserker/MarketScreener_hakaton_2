@@ -1,0 +1,30 @@
+{
+  "columns": [
+    "rd_value",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "dtype": "float64",
+  "features": [
+    "return_1",
+    "return_5",
+    "return_10",
+    "return_20",
+    "log_close_slope_20",
+    "volatility_20",
+    "range_ratio",
+    "body_ratio",
+    "volume_ratio_20",
+    "rd_last",
+    "rd_change_5",
+    "rd_mean_20",
+    "rd_std_20"
+  ],
+  "lookback": 64,
+  "missing_policy": "reject invalid or incomplete windows; zero for all-zero volume",
+  "timeframe": "1m",
+  "version": "direction-1m-v1"
+}

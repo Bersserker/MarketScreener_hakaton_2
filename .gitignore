@@ -1,0 +1,14 @@
+.venv/
+.tools/
+.cache/
+.mlflow/
+.uv-*
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+/data/
+/artifacts/
+*.sqlite*
+.env
+.env.*
+!.env.example

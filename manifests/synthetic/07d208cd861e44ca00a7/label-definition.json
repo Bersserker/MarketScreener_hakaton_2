@@ -1,0 +1,15 @@
+{
+  "availability": "contiguous close timestamp t+H; tails and gaps unlabelled",
+  "data_origin": "synthetic",
+  "deadband": 0.001,
+  "horizon": 10,
+  "mapping": {
+    "-1": "SELL_HOLD",
+    "0": "NEUTRAL",
+    "1": "BUY_HOLD"
+  },
+  "mark": "SYNTHETIC ONLY",
+  "persistence": 0.7,
+  "rule": "terminal return strictly beyond deadband and required fraction beyond same band",
+  "version": "direction-label-v1"
+}

@@ -1,0 +1,17 @@
+start: '2024-01-01T00:00:00Z'
+seed: 42
+profiles: {default: 30, smoke: 2, long: 365}
+prices: {SYNTH_A: 100, SYNTH_B: 60, SYNTH_C: 180}
+regime_minutes: [30, 360]
+drifts: [-0.00025, 0, 0.00025]
+volatilities: [0.0004, 0.0008, 0.0012]
+jump_probability: 0.002
+jump_sigma: 0.004
+pullback_probability: 0.12
+pullback_minutes: 8
+wick_scale: 0.0004
+volume_base: 100
+volume_return_multiplier: 200
+volume_noise: 0.5
+rd_span: 20
+rd_eps: 1.0e-12

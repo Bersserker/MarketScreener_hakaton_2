@@ -1,0 +1,15 @@
+.git
+.agents
+.cache
+.mlflow
+.tools
+.venv
+**/__pycache__
+data
+artifacts
+manifests
+reports
+tests
+fixtures
+*.sqlite*
+deployment/.env

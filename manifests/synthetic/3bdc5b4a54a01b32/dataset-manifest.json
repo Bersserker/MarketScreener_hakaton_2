@@ -1,0 +1,59 @@
+{
+  "calendar": "synthetic_24_7",
+  "config": {
+    "days": 2,
+    "drifts": [
+      -0.00025,
+      0,
+      0.00025
+    ],
+    "jump_probability": 0.002,
+    "jump_sigma": 0.004,
+    "prices": {
+      "SYNTH_A": 100,
+      "SYNTH_B": 60,
+      "SYNTH_C": 180
+    },
+    "pullback_minutes": 8,
+    "pullback_probability": 0.12,
+    "rd_eps": 1e-12,
+    "rd_span": 20,
+    "regime_minutes": [
+      30,
+      360
+    ],
+    "seed": 42,
+    "start": "2024-01-01T00:00:00Z",
+    "volatilities": [
+      0.0004,
+      0.0008,
+      0.0012
+    ],
+    "volume_base": 100,
+    "volume_noise": 0.5,
+    "volume_return_multiplier": 200,
+    "wick_scale": 0.0004
+  },
+  "config_sha256": "0364b505d5defdb4a3c0cf71fd6121d49dae2021c64c1c4ff12cbed633c7efbf",
+  "data_origin": "synthetic",
+  "dataset_id": "3bdc5b4a54a01b32",
+  "filename": "market_1m.csv",
+  "generator_version": "1",
+  "mark": "SYNTHETIC ONLY",
+  "period_utc": [
+    "2024-01-01T00:00:00+00:00",
+    "2024-01-02T23:59:00+00:00"
+  ],
+  "rd_proxy": "EMA(log return) / (EMA(abs(log return)) + eps)",
+  "rd_source": "synthetic_ema_proxy_v1",
+  "rows": 8640,
+  "seed": 42,
+  "sha256": "c052e1d90213fe661e08b75ef77b11d13dddb4bc091119590b1edd58ca2f479a",
+  "size_bytes": 1183938,
+  "symbols": [
+    "SYNTH_A",
+    "SYNTH_B",
+    "SYNTH_C"
+  ],
+  "timestamp_semantics": "bar_close"
+}
