@@ -14,7 +14,7 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest==8.3.5", "ruff==0.11.13", "httpx==0.28.1"]
-train = ["mlflow==3.18.0"]
+train = ["mlflow==3.18.0", "pyarrow==26.0.1"]
 dashboard = ["streamlit==1.68.0", "plotly==7.2.0", "httpx==0.28.1"]
 
 [tool.uv]

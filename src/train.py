@@ -21,6 +21,10 @@ from src.tracking import record_training
 def temporal_split(samples, timestamps, fractions, horizon):
     times = np.sort(timestamps.unique())
     first, second = [int(times[int(len(times) * ratio)]) for ratio in fractions]
+    return temporal_split_at(samples, first, second, horizon)
+
+
+def temporal_split_at(samples, first, second, horizon):
     embargo = max(horizon, LOOKBACK - 1) * MINUTE
     time = samples.timestamp
     available = samples.label_available_timestamp
@@ -99,6 +103,31 @@ def run(csv, manifest, origin, config_path, output):
     splits, split_meta = temporal_split(
         samples, bars.timestamp, cfg["split_fractions"], cfg["horizon"]
     )
+    coverage = {
+        "audit_rows": summary["eligible_bars"],
+        "features": len(features),
+        "labels": int(labeled.target.notna().sum()),
+        "joined": len(samples),
+        "label_exclusions": labeled.exclusion.value_counts().to_dict(),
+    }
+    sensitivity = label_sensitivity(
+        bars[bars.timestamp < split_meta["test_cutoff_ms"]], cfg
+    )
+    return fit(cfg, dataset, splits, split_meta, coverage, sensitivity, output)
+
+
+def label_sensitivity(early_bars, cfg):
+    sensitivity = {}
+    for deadband in [cfg["deadband"], *cfg["sensitivity_deadbands"]]:
+        early_labels = labels(early_bars, cfg["horizon"], deadband, cfg["persistence"])
+        counts = early_labels.target.value_counts().sort_index()
+        sensitivity[str(deadband)] = {str(k): int(v) for k, v in counts.items()}
+    return sensitivity
+
+
+def fit(cfg, dataset, splits, split_meta, coverage, sensitivity, output):
+    origin = dataset["data_origin"]
+    mark = MARK if origin == "synthetic" else "REAL HISTORICAL · DRY-RUN"
     train, val = splits["train"], splits["validation"]
     if set(train.target) != set(CLASSES) or val.empty or splits["test"].empty:
         raise ValueError("Insufficient chronological coverage")
@@ -136,7 +165,7 @@ def run(csv, manifest, origin, config_path, output):
     definition = {
         "version": "direction-label-v1",
         "mapping": MAPPING,
-        "mark": MARK,
+        "mark": mark,
         "data_origin": origin,
         "horizon": cfg["horizon"],
         "deadband": cfg["deadband"],
@@ -145,16 +174,10 @@ def run(csv, manifest, origin, config_path, output):
         "availability": "contiguous close timestamp t+H; tails and gaps unlabelled",
     }
     (output / "label-definition.json").write_bytes(json_bytes(definition))
-    cutoff = split_meta["test_cutoff_ms"]
-    early_bars = bars.loc[bars.timestamp < cutoff]
-    sensitivity = {}
-    for deadband in [cfg["deadband"], *cfg["sensitivity_deadbands"]]:
-        early_labels = labels(early_bars, cfg["horizon"], deadband, cfg["persistence"])
-        counts = early_labels.target.value_counts().sort_index()
-        sensitivity[str(deadband)] = {str(k): int(v) for k, v in counts.items()}
     manifest = {
-        "mark": MARK,
+        "mark": mark,
         "data_origin": origin,
+        "dataset_id": dataset["dataset_id"],
         "dataset_sha256": dataset["sha256"],
         "timeframe": "1m",
         "config": cfg,
@@ -195,14 +218,11 @@ def run(csv, manifest, origin, config_path, output):
         "rule_deadband": rule_threshold,
         "majority": majority,
         "label_sensitivity_pre_test": sensitivity,
-        "coverage": {
-            "audit_rows": summary["eligible_bars"],
-            "features": len(features),
-            "labels": int(labeled.target.notna().sum()),
-            "joined": len(samples),
-            "label_exclusions": labeled.exclusion.value_counts().to_dict(),
-        },
+        "coverage": coverage,
     }
+    if origin == "real":
+        manifest["availability_contract"] = dataset["availability_contract"]
+        manifest["rd_source"] = dataset["rd_source"]
     manifest["model_version"] = digest(json_bytes(manifest))[:20]
     (output / "model-manifest.json").write_bytes(json_bytes(manifest))
 

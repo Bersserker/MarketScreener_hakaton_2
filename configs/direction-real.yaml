@@ -1,0 +1,11 @@
+horizon: 10
+deadband: 0.001
+persistence: 0.7
+sensitivity_deadbands: [0.00075, 0.00125]
+split_cutoffs_utc: ['2026-10-17T00:00:00Z', '2026-10-22T00:00:00Z']
+train_stride: 8
+seed: 42
+iterations: 160
+confidence_candidates: [0.0, 0.4, 0.5, 0.6]
+confirmation_candidates: [1, 2, 3]
+transition_tolerance: 5

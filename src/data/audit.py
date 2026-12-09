@@ -20,7 +20,7 @@ def valid_values(values):
     )
 
 
-def audit(payload):
+def inspect_bars(payload):
     frame = pd.read_csv(
         io.BytesIO(payload), dtype={"symbol": "string"}, float_precision="round_trip"
     )
@@ -38,9 +38,24 @@ def audit(payload):
     invalid = bad_time | bad_symbol | bad_values
     bars = pd.concat([frame[["symbol"]], numeric], axis=1)
     duplicates = bars.duplicated(KEY, keep=False)
-    steps = bars.groupby("symbol", sort=False).timestamp.diff()
     clean = bars.loc[~(invalid | duplicates)].sort_values(KEY).reset_index(drop=True)
     clean.timestamp = clean.timestamp.astype("int64")
+    return clean, {
+        "input_rows": len(frame),
+        "eligible_bars": len(clean),
+        "invalid_time": int(bad_time.sum()),
+        "invalid_symbol": int(bad_symbol.sum()),
+        "invalid_ohlcv_rd": int(bad_values.sum()),
+        "duplicate_rows": int(duplicates.sum()),
+        "backward_steps": int(
+            bars.groupby("symbol", sort=False).timestamp.diff().lt(0).sum()
+        ),
+        "signal_barrier_present": "signal_barrier" in frame,
+    }
+
+
+def audit(payload):
+    clean, summary = inspect_bars(payload)
     instruments = {}
     for symbol, rows in clean.groupby("symbol"):
         delta = rows.timestamp.diff().dropna()
@@ -54,24 +69,17 @@ def audit(payload):
             "missing_minutes_24_7": int((delta // MINUTE - 1).sum()),
             "distribution": distribution.to_dict(),
         }
-    return clean, {
-        "input_rows": len(frame),
-        "eligible_bars": len(clean),
-        "invalid_time": int(bad_time.sum()),
-        "invalid_symbol": int(bad_symbol.sum()),
-        "invalid_ohlcv_rd": int(bad_values.sum()),
-        "duplicate_rows": int(duplicates.sum()),
-        "backward_steps": int(steps.lt(0).sum()),
-        "signal_barrier_present": "signal_barrier" in frame,
-        "instruments": instruments,
-    }
+    return clean, {**summary, "instruments": instruments}
 
 
 def audit_dataset(csv, manifest, origin, output):
     meta = json.loads(manifest.read_text())
     payload = csv.read_bytes()
     if origin != "synthetic" or meta.get("data_origin") != origin:
-        raise ValueError("Current pipeline requires a confirmed synthetic origin")
+        raise ValueError(
+            "Training requires the synthetic fixture until the real bar timestamp "
+            "semantics are confirmed. Use python -m src.data.audit_raw for the real archive."
+        )
     if meta.get("rd_source") != "synthetic_ema_proxy_v1" or (
         meta.get("timestamp_semantics"),
         meta.get("calendar"),

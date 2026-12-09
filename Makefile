@@ -3,6 +3,11 @@
 UV ?= uv
 RUN = "$(UV)" run --locked
 PROFILE ?= default
+RAW_MONTH ?= 2026-10
+DATA_ROOT ?= data
+RAW_CONTRACT ?= configs/marketscreener-$(RAW_MONTH)-contract.json
+REAL_CONFIG ?= configs/direction-real.yaml
+REAL_OUTPUT ?= artifacts/real/$(RAW_MONTH)
 SYNTHETIC_CONFIG ?= configs/synthetic.yaml
 DIRECTION_CONFIG ?= configs/direction.yaml
 OUTPUT ?= artifacts/synthetic/$(PROFILE)
@@ -19,12 +24,15 @@ DATASET_ID ?= $(shell $(RUN) python -c "from pathlib import Path; from src.data.
 dataset_id = $(or $(strip $(DATASET_ID)),$(error Could not resolve dataset ID. Run make setup and check PROFILE and SYNTHETIC_CONFIG))
 dataset_args = --origin synthetic --csv "data/synthetic/$(1)/market_1m.csv" --manifest "manifests/synthetic/$(1)/dataset-manifest.json"
 
-.PHONY: help setup synthetic audit train evaluate pipeline lint test smoke check serve dashboard mlflow docker-build
+.PHONY: help setup synthetic audit audit-raw train train-real evaluate evaluate-real replay-real pipeline pipeline-real lint test smoke check serve dashboard mlflow docker-build
 
 help:
 	@echo setup        Install locked dependencies
 	@echo synthetic    Generate the selected synthetic dataset
 	@echo audit        Audit the selected synthetic dataset
+	@echo audit-raw    Verify and audit the real daily CSV archive
+	@echo pipeline-real  Run real archive audit, training and holdout
+	@echo replay-real    Verify inference on a real holdout window
 	@echo train        Train direction-state models
 	@echo evaluate     Report held-out metrics from existing predictions
 	@echo pipeline     Run synthetic, audit, train and evaluate in order
@@ -45,6 +53,24 @@ synthetic:
 
 audit:
 	$(call audit_dataset,$(dataset_id))
+
+audit-raw:
+	$(RUN) python -m src.data.audit_raw --data-root "$(DATA_ROOT)" --month "$(RAW_MONTH)" --contract "$(RAW_CONTRACT)"
+
+train-real:
+	$(RUN) python -m src.train_real --data-root "$(DATA_ROOT)" --manifest "$(DATA_ROOT)/derived/real/$(RAW_MONTH)/dataset-manifest.json" --config "$(REAL_CONFIG)" --output "$(REAL_OUTPUT)"
+
+evaluate-real:
+	$(RUN) python -m src.evaluate --output "$(REAL_OUTPUT)"
+
+replay-real:
+	$(RUN) python -m src.replay_real --data-root "$(DATA_ROOT)" --model-dir "$(REAL_OUTPUT)"
+
+pipeline-real:
+	$(MAKE) audit-raw
+	$(MAKE) train-real
+	$(MAKE) evaluate-real
+	$(MAKE) replay-real
 
 audit_dataset = $(RUN) python -m src.data.audit $(call dataset_args,$(1)) --output "data/derived/synthetic/$(1)"
 

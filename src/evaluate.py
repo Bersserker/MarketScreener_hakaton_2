@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 
-from src.data.generate_synthetic import MARK, MINUTE, json_bytes
+from src.data.generate_synthetic import MINUTE, json_bytes
 from src.labels.direction import CLASSES
 from src.tracking import record_evaluation
 from src.train import macro
@@ -67,11 +67,14 @@ def transitions(rows, method, tolerance):
         actual += len(changes)
         expected += len(references)
         claimed = set()
-        for change in changes:
-            left = np.searchsorted(time[references], time[change] - tolerance * MINUTE)
-            right = np.searchsorted(
-                time[references], time[change] + tolerance * MINUTE, side="right"
-            )
+        reference_times = time[references]
+        left_edges = np.searchsorted(
+            reference_times, time[changes] - tolerance * MINUTE
+        )
+        right_edges = np.searchsorted(
+            reference_times, time[changes] + tolerance * MINUTE, side="right"
+        )
+        for change, left, right in zip(changes, left_edges, right_edges):
             candidates = [
                 i
                 for i in references[left:right]
@@ -96,7 +99,7 @@ def transitions(rows, method, tolerance):
 
 def evaluate(output):
     manifest = json.loads((output / "model-manifest.json").read_text())
-    rows = pd.read_csv(output / "holdout-predictions.csv")
+    rows = pd.read_csv(output / "holdout-predictions.csv", dtype={"symbol": str})
     midpoint = (rows.timestamp.min() + rows.timestamp.max()) // 2
     groups = {
         "overall": rows,
@@ -105,7 +108,7 @@ def evaluate(output):
     }
     groups.update({str(symbol): group for symbol, group in rows.groupby("symbol")})
     report = {
-        "mark": MARK,
+        "mark": manifest["mark"],
         "data_origin": manifest["data_origin"],
         "model_version": manifest["model_version"],
         "groups": {
@@ -135,4 +138,9 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     report = evaluate(parser.parse_args().output)
     for name, score in report["groups"]["overall"].items():
-        print(MARK, name, round(score["macro_f1"], 4), round(score["coverage"], 4))
+        print(
+            report["mark"],
+            name,
+            round(score["macro_f1"], 4),
+            round(score["coverage"], 4),
+        )

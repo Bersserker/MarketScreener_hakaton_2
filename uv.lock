@@ -761,6 +761,7 @@ dev = [
 ]
 train = [
     { name = "mlflow" },
+    { name = "pyarrow" },
 ]
 
 [package.metadata]
@@ -785,7 +786,10 @@ dev = [
     { name = "pytest", specifier = "==8.3.5" },
     { name = "ruff", specifier = "==0.11.13" },
 ]
-train = [{ name = "mlflow", specifier = "==3.18.0" }]
+train = [
+    { name = "mlflow", specifier = "==3.18.0" },
+    { name = "pyarrow", specifier = "==26.0.1" },
+]
 
 [[package]]
 name = "markupsafe"

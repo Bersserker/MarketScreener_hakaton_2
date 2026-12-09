@@ -1,0 +1,7 @@
+{
+  "checksum_inventory_sha256": "cc55d68a9f6b981c78f18f06fdd715ab297f69a70be42fd2be01fd007bf665d8",
+  "timestamp_semantics": "bar_close",
+  "ohlcv_rd_available_at": "bar_close",
+  "status": "user_confirmed_working_hypothesis",
+  "confirmed_on": "2026-12-09"
+}

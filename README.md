@@ -4,8 +4,77 @@
 
 Часть 1 строит состояния `SELL_HOLD`, `NEUTRAL` и `BUY_HOLD` на минутных
 закрытых барах. Рабочий контур включает генерацию, аудит, разметку,
-обучение, holdout и локальный dry-run. Реальные CSV и внешний контракт
-организатора ожидаются.
+обучение, holdout и локальный dry-run. Реальная история октября 2026
+обрабатывается отдельно. Streamlit-демо использует synthetic.
+
+## Структура `data/`
+
+```text
+data/
+├── README.md                                # описание поставки
+├── raw/marketscreener/
+│   └── YYYY-MM-DD/SYMBOL.csv                 # исходный CSV инструмента за сутки
+├── manifests/
+│   ├── 2026-10-download-manifest.json        # журнал выгрузки
+│   ├── 2026-10-sha256sums.txt                # SHA-256 исходных CSV
+│   └── 2026-10-verification.json             # сводка проверки из поставки
+├── derived/
+│   ├── real/2026-10/
+│   │   ├── dataset-manifest.json             # manifest после локальной сверки
+│   │   └── audit.json                        # качество и покрытие архива
+│   └── synthetic/<dataset_id>/
+│       ├── bars.csv                          # строки после аудита
+│       └── audit.json                        # отчёт синтетического аудита
+└── synthetic/<dataset_id>/market_1m.csv      # результат генерации
+```
+
+`raw/` и `data/manifests/` поставляются вместе с архивом. Пайплайн
+создаёт `derived/` и `synthetic/` по мере запуска соответствующих задач.
+Манифесты синтетических наборов лежат в корневом `manifests/synthetic/`.
+Весь каталог `data/` локальный и исключён из Git.
+
+## Реальный архив
+
+Для проверки из корня проекта:
+
+```powershell
+uv run --locked python -m src.data.audit_raw --data-root data --month 2026-10 --contract configs/marketscreener-2026-10-contract.json
+```
+
+Эквивалентная команда — `make audit-raw`. Результаты записываются в
+`data/derived/real/2026-10/`. Там находятся проверенный
+`dataset-manifest.json` и `audit.json` со сводкой и покрытием по
+инструментам. Исходные CSV и манифесты поставки читаются без изменений.
+Разрывы внутри суток и между файлами учитываются отдельно.
+[Результаты аудита](reports/data-audit-real-2026-10.md)
+
+Для этой поставки применяется подтверждённая пользователем рабочая
+гипотеза: `timestamp` и время доступности OHLCV/RD относятся к закрытию
+минутного бара. Гипотеза привязана к SHA-256 списка файлов. Доступность
+данных в будущем live API и сопоставимость динамического RD остаются
+открытыми вопросами.
+
+```sh
+make pipeline-real
+```
+
+Для Windows PowerShell после аудита через uv:
+
+```powershell
+uv run --locked python -m src.train_real --manifest data/derived/real/2026-10/dataset-manifest.json --config configs/direction-real.yaml --output artifacts/real/2026-10
+uv run --locked python -m src.evaluate --output artifacts/real/2026-10
+uv run --locked python -m src.replay_real --model-dir artifacts/real/2026-10
+```
+
+Результаты сохраняются в `artifacts/real/2026-10/` и локальном
+эксперименте MLflow `direction-1m-real`. Пороговые параметры
+подбираются на validation. Для CPU используется каждая восьмая
+допустимая train-строка по инструменту. Validation и test обрабатываются
+целиком. Для нового запуска укажите свежий каталог через
+`REAL_OUTPUT` или `--output`, чтобы сохранить предыдущую оценку.
+`make replay-real` восстанавливает первое окно holdout из проверенных
+CSV и сверяет вероятности модели с сохранённой оценкой локально.
+[Результаты holdout](reports/evaluation-real-2026-10.md)
 
 ## Воспроизведение
 

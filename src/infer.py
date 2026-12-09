@@ -10,15 +10,23 @@ from src.labels.direction import CLASSES, MAPPING
 
 
 class DirectionModel:
-    def __init__(self, path):
+    def __init__(self, path, *, expected_origin="synthetic"):
         meta = json.loads((path / "model-manifest.json").read_text())
         schema = json.loads((path / "feature-schema.json").read_text())
         definition = json.loads((path / "label-definition.json").read_text())
         artifact = path / "direction.cbm"
         version = meta.pop("model_version")
+        real_contract = meta.get("availability_contract", {})
+        valid_origin = (expected_origin == "synthetic" and meta["mark"] == MARK) or (
+            expected_origin == "real"
+            and meta.get("rd_source") == "marketscreener_static_daily_csv"
+            and real_contract.get("timestamp_semantics") == "bar_close"
+            and real_contract.get("ohlcv_rd_available_at") == "bar_close"
+            and real_contract.get("status") == "user_confirmed_working_hypothesis"
+        )
         if (
-            meta["data_origin"] != "synthetic"
-            or meta["mark"] != MARK
+            meta["data_origin"] != expected_origin
+            or not valid_origin
             or meta["timeframe"] != "1m"
             or meta["mapping"] != MAPPING
             or schema != SCHEMA
@@ -26,7 +34,7 @@ class DirectionModel:
             or meta["schema_sha256"] != digest(json_bytes(schema))
             or definition["version"] != meta["label_version"]
             or definition["mapping"] != MAPPING
-            or definition["data_origin"] != "synthetic"
+            or definition["data_origin"] != expected_origin
             or meta["label_sha256"] != digest(json_bytes(definition))
             or meta["artifact"] != artifact.name
             or meta["artifact_sha256"] != digest(artifact.read_bytes())

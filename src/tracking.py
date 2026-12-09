@@ -7,7 +7,7 @@ from mlflow.client import MlflowClient
 from mlflow.entities import Metric, Param, RunTag
 from mlflow.exceptions import MlflowException
 
-from src.data.generate_synthetic import MARK, digest, json_bytes
+from src.data.generate_synthetic import digest, json_bytes
 
 RUN_FILE = "mlflow-run.json"
 TRAIN_ARTIFACTS = (
@@ -51,12 +51,13 @@ def record_training(output, manifest):
         experiment_id = experiment.experiment_id
 
     version = manifest["model_version"]
+    mark = manifest["mark"]
     run = client.create_run(
         experiment_id,
-        run_name=f"{MARK} {version}",
+        run_name=f"{mark} {version}",
         tags={
             "data_origin": origin,
-            "mark": MARK,
+            "mark": mark,
             "model_version": version,
             "dataset_sha256": manifest["dataset_sha256"],
             "git_revision": manifest["git_revision"],
@@ -91,12 +92,16 @@ def record_training(output, manifest):
         )
         for filename in TRAIN_ARTIFACTS:
             client.log_artifact(run_id, str(output / filename), "training")
+        if origin == "real":
+            client.log_artifact(
+                run_id, str(output / "dataset-manifest.json"), "training"
+            )
         link = {
             "run_id": run_id,
             "experiment_id": experiment_id,
             "model_version": version,
             "data_origin": origin,
-            "mark": MARK,
+            "mark": mark,
         }
         client.set_terminated(run_id, status="FINISHED")
     except Exception:
