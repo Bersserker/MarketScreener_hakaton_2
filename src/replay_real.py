@@ -55,6 +55,8 @@ def verify_holdout_window(data_root, model_dir):
         "mode": "dry-run",
         "model_version": model.meta["model_version"],
         "symbol": sample.symbol,
+        "firstBarOpenTimestamp": start - MINUTE,
+        "lastBarOpenTimestamp": end - MINUTE,
         "windowEndTimestamp": end,
         "raw_prediction": prediction,
         "probabilities": probabilities,
