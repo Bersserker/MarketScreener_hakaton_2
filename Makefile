@@ -27,6 +27,7 @@ dataset_args = --origin synthetic --csv "data/synthetic/$(1)/market_1m.csv" --ma
 .PHONY: help setup synthetic audit audit-raw train train-real evaluate evaluate-real replay-real pipeline pipeline-real lint test smoke check serve dashboard mlflow docker-build
 
 help:
+	@echo notebook     Run part-1.ipynb against local real artifacts
 	@echo setup        Install locked dependencies
 	@echo synthetic    Generate the selected synthetic dataset
 	@echo audit        Audit the selected synthetic dataset
@@ -47,6 +48,10 @@ help:
 
 setup:
 	"$(UV)" sync --locked
+
+.PHONY: notebook
+notebook:
+	$(RUN) python -c "import json, pathlib, os; os.environ['MPLBACKEND']='Agg'; cells=json.loads(pathlib.Path('part-1.ipynb').read_bytes())['cells']; exec(chr(10).join(''.join(c['source']) for c in cells if c['cell_type']=='code'))"
 
 synthetic:
 	$(RUN) python -m src.data.generate_synthetic --config "$(SYNTHETIC_CONFIG)" --profile "$(PROFILE)"
