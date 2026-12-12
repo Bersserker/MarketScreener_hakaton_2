@@ -1,5 +1,7 @@
 # MarketScreener — direction-state 1m
 
+[Контроль результатов части 1 и чек-лист сдачи](reports/results-control.md)
+
 **Реальная история октября 2026 · локальный dry-run. Демо Streamlit — synthetic.**
 
 Часть 1 строит состояния `SELL_HOLD`, `NEUTRAL` и `BUY_HOLD` на минутных
